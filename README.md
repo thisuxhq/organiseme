@@ -1,4 +1,4 @@
-# organiseme
+# organise me
 
 Ever have a Downloads folder that's a complete mess? Or maybe an inbox folder full of random files that you keep meaning to organize but never get around to? This little tool uses AI to automatically sort your files into a sensible folder structure.
 
@@ -10,6 +10,30 @@ You point it at a folder (like your Downloads or a messy inbox), and it:
 3. Automatically moves them into organized folders based on what they are
 
 It's smart enough to understand context - if files are in the same subfolder, it knows they're probably related and should go together. It also preserves your folder structure when moving things around.
+
+## How it works
+
+Here's the flow of what happens when you run organiseme:
+
+```mermaid
+flowchart TD
+    Start[User runs organiseme] --> Scan[Scan folder for files<br/>up to 100 files]
+    Scan --> Collect[Collect file metadata<br/>name, path, size, folder structure]
+    Collect --> AI[Send to Google Gemini AI<br/>with folder context]
+    AI --> Classify[AI classifies each file<br/>into category]
+    Classify --> Move[Move files to organized<br/>folder structure]
+    Move --> Done[Files organized!]
+    
+    style Start fill:#e1f5ff
+    style AI fill:#fff4e1
+    style Done fill:#e8f5e9
+```
+
+The AI considers:
+- File names and extensions
+- Folder structure (files in same folder are related)
+- File context to make smart decisions
+- Preserves your subfolder organization when moving
 
 ## Quick start
 
