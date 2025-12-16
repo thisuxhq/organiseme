@@ -1,13 +1,15 @@
-# organise me
+# organiseme
 
-Ever have a Downloads folder that's a complete mess? Or maybe an inbox folder full of random files that you keep meaning to organize but never get around to? This little tool uses AI to automatically sort your files into a sensible folder structure.
+Look, I'm an ADHD founder who downloads way too many design references, research papers, invoices, and PDFs. My day-to-day is basically a constant stream of files, and honestly? I'm terrible at scanning, cleaning, and organizing this mess. So I built this thing to solve my own problem - it uses AI to automatically sort your files into a sensible folder structure so you don't have to think about it. If you're like me and your Downloads folder is a disaster zone, maybe this'll help you too.
 
 ## What it does
 
 You point it at a folder (like your Downloads or a messy inbox), and it:
 1. Scans all the files in that folder
-2. Uses Google's Gemini AI to figure out what each file is (client work, invoices, design assets, screenshots, etc.)
+2. Uses Google's Gemini Flash Lite (latest) model to figure out what each file is (client work, invoices, design assets, screenshots, etc.)
 3. Automatically moves them into organized folders based on what they are
+
+The best part? Gemini Flash Lite is completely free to use from Google AI Studio - you can make single requests without any cost, which makes this tool perfect for organizing your files without worrying about API bills.
 
 It's smart enough to understand context - if files are in the same subfolder, it knows they're probably related and should go together. It also preserves your folder structure when moving things around.
 
@@ -19,14 +21,18 @@ Here's the flow of what happens when you run organiseme:
 flowchart TD
     Start[User runs organiseme] --> Scan[Scan folder for files<br/>up to 100 files]
     Scan --> Collect[Collect file metadata<br/>name, path, size, folder structure]
-    Collect --> AI[Send to Google Gemini AI<br/>with folder context]
+    Collect --> AI[Send to Google Gemini Flash Lite<br/>with folder context]
     AI --> Classify[AI classifies each file<br/>into category]
     Classify --> Move[Move files to organized<br/>folder structure]
     Move --> Done[Files organized!]
     
-    style Start fill:#e1f5ff
-    style AI fill:#fff4e1
-    style Done fill:#e8f5e9
+    style Start fill:#3b82f6,stroke:#1e40af,stroke-width:3px,color:#fff
+    style Scan fill:#06b6d4,stroke:#0891b2,stroke-width:2px,color:#fff
+    style Collect fill:#06b6d4,stroke:#0891b2,stroke-width:2px,color:#fff
+    style AI fill:#f59e0b,stroke:#d97706,stroke-width:3px,color:#fff
+    style Classify fill:#a855f7,stroke:#9333ea,stroke-width:2px,color:#fff
+    style Move fill:#10b981,stroke:#059669,stroke-width:2px,color:#fff
+    style Done fill:#10b981,stroke:#059669,stroke-width:3px,color:#fff
 ```
 
 The AI considers:
@@ -93,7 +99,7 @@ The setup script creates all these folders for you automatically.
 
 ## Getting an API key
 
-You'll need a Google Generative AI API key. You can get one from [Google AI Studio](https://aistudio.google.com/app/apikey). The setup script will help you add it to a `.env` file, or you can set it manually:
+You'll need a Google Generative AI API key. The good news? **It's completely free!** We're using Gemini Flash Lite (latest), which you can use freely from [Google AI Studio](https://aistudio.google.com/app/apikey) - no credit card required, just sign in with your Google account and grab an API key. The setup script will help you add it to a `.env` file, or you can set it manually:
 
 ```bash
 export GOOGLE_GENERATIVE_AI_API_KEY=your-key-here
